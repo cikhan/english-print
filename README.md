@@ -35,7 +35,7 @@
 - **한글 뜻 힌트**: 낱말 아래 한글 뜻을 켜고 끄기(2단계에는 없음).
 - **🔄 같은 단계 새 문제 뽑기**: 낱말·그림·빈칸 위치가 새로 섞여요(인쇄 전 매번 다른 학습지).
 - **정답**: A4 맨 아래 작은 글씨로 정답 줄이 들어가요. 문제 칸(빈칸)에는 정답이 미리 채워지지 않아요.
-- **자매 학습지 링크**: 위쪽(휴대폰에서는 아래쪽)에 `한글 프린트`(https://cikhan.github.io/hangul-print/) · `한국사 놀이터`(https://cikhan.github.io/korea-history/)로 가는 링크가 있어요. 인쇄에는 나오지 않아요.
+- **자매 학습지 링크**: 화면 맨 아래에 이 사이트를 뺀 나머지 4개 — `한글 프린트`(https://cikhan.github.io/hangul-print/) · `일본어 프린트`(https://cikhan.github.io/japanese-print/) · `한자 프린트`(https://cikhan.github.io/hanja-print/) · `한국사 놀이터`(https://cikhan.github.io/korea-history/) — 로 가는 링크가 있어요. 위쪽에도 `한글 프린트` · `한국사 놀이터` 바로가기가 있어요. 인쇄에는 나오지 않아요.
 
 ## 참고
 - X는 첫소리 낱말이 드물어 알파벳 보기 카드에 `box`(끝소리)로 넣었고, 첫소리 고르기 문제에는 X를 내지 않아요.
