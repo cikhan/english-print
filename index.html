@@ -559,14 +559,19 @@
     return chosen.map(function (i) { return arr[i]; });
   }
   function derange(list, original, rng) {
-    var out = list;
-    for (var t = 0; t < 10; t++) {
-      var same = out.some(function (x, i) { return x === original[i]; });
-      if (!same) break;
-      out = shuffle(list, rng);
+    var n = list.length;
+    if (n < 2) return list.slice();
+    for (var t = 0; t < 40; t++) {
+      var out = shuffle(list, rng);
+      var same = false;
+      for (var i = 0; i < n; i++) { if (out[i] === original[i]) { same = true; break; } }
+      if (!same) return out;
     }
-    if (list.length === 2 && out[0] === original[0]) out = [list[1], list[0]];
-    return out;
+    /* 마지막 안전장치: 한 칸씩 돌리면 같은 자리가 하나도 생기지 않는다 */
+    var rot = list.slice(1).concat(list.slice(0, 1));
+    var ok = true;
+    for (var j = 0; j < n; j++) { if (rot[j] === original[j]) { ok = false; break; } }
+    return ok ? rot : list.slice();
   }
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -769,12 +774,23 @@
 
   /* 4선 노트 한 칸: SVG 선(기준선 정렬) + 글자 */
   var T4_H = { big: 60, normal: 52 };
-  function t4CellHtml(text, kind) {
+  function t4Metrics() {
     var H = T4_H[state.font] || 60;
     var pad = 4;
     var band = H - pad * 2;
-    var fmax = band / 0.92;              /* cap(0.72) + descender(0.20) */
-    var f = fitFontSize(text, fmax, 158);
+    return { H: H, pad: pad, fmax: band / 0.92 };   /* cap(0.72) + descender(0.20) */
+  }
+  /* 한 묶음(한 페이지의 4줄)에서 가장 넓은 낱말에 맞춰 글씨 크기를 한 번만 정한다 → 4줄 모두 같은 크기 */
+  function t4GridFontSize(rows) {
+    var m = t4Metrics();
+    var fs = m.fmax;
+    rows.forEach(function (t) { fs = Math.min(fs, fitFontSize(t, m.fmax, 158)); });
+    return Math.floor(fs * 10) / 10;
+  }
+  function t4CellHtml(text, kind, f) {
+    var m = t4Metrics();
+    var H = m.H, pad = m.pad, fmax = m.fmax;
+    if (typeof f !== 'number' || !isFinite(f)) f = fitFontSize(text, fmax, 158);
     var baseline = pad + 0.72 * fmax;
     var mid = baseline - 0.50 * fmax;
     var bottom = H - pad;
@@ -791,8 +807,9 @@
   }
   function t4Grid(rows) {
     var kinds = ['model', 'guide', 'faint', 'blank'];
-    return '<div class="t4-grid">' + rows.map(function (r) {
-      return '<div class="t4-row">' + kinds.map(function (k) { return t4CellHtml(r, k); }).join('') + '</div>';
+    var f = t4GridFontSize(rows);
+    return '<div class="t4-grid" data-fs="' + f.toFixed(1) + '">' + rows.map(function (r) {
+      return '<div class="t4-row">' + kinds.map(function (k) { return t4CellHtml(r, k, f); }).join('') + '</div>';
     }).join('') + '</div>';
   }
   function wordBlank(word, idx) {
