@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="우리 아이 영어 프린트 — 5~7세부터 초등 저학년까지, 알파벳 따라쓰기·첫소리 파닉스·단모음 CVC·기초 영단어·단어 카드를 A4 한 장으로 무제한 자동 생성. 설치 없이 열고 인쇄만 하면 돼요. 오프라인 · 광고 없음." />
+<meta name="theme-color" content="#2F6FD6" />
+<title>우리 아이 영어 프린트 · A4 영어 학습지 만들기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232F6FD6'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' fill='%23ffffff' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue: #2F6FD6;
+    --blue-deep: #1E4FA3;
+    --blue-soft: #F1F6FE;
+    --coral: #F0703F;
+    --coral-deep: #C2502A;
+    --ink: #26231F;
+    --muted: #7B746A;
+    --line: #E8E2D6;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Nanum Gothic", "Noto Sans CJK KR", sans-serif;
+    background: #F4F1EA;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  .en { font-family: "Nunito", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+
+  .app { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+
+  /* ---------- 상단 헤더 ---------- */
+  .topbar {
+    flex: 0 0 auto; min-height: 68px; background: #fff; border-bottom: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand-logo {
+    width: 40px; height: 40px; flex: 0 0 auto; border-radius: 12px;
+    background: linear-gradient(135deg, #2F6FD6, #4FA8E8); color: #fff; font-size: 22px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(47,111,214,.28);
+    font-family: "Nunito", sans-serif;
+  }
+  .brand-title { font-size: 19px; font-weight: 900; letter-spacing: -.3px; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-right { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .series-nav { display: flex; align-items: center; gap: 6px; }
+  .series-link {
+    font-size: 12px; font-weight: 700; color: #4A5B78; text-decoration: none; white-space: nowrap;
+    background: #F3F6FB; border: 1.5px solid #DCE5F2; border-radius: 999px; padding: 6px 11px;
+    transition: background .12s, border-color .12s;
+  }
+  .series-link:hover { background: #E8F0FC; border-color: #BFD3EE; }
+  .badge {
+    background: #EEF6F0; color: #2E7D4F; font-size: 12px; font-weight: 700; padding: 6px 12px;
+    border-radius: 999px; border: 1px solid #D3EAD9; white-space: nowrap;
+  }
+  .btn-print-top {
+    background: var(--blue); color: #fff; font-size: 14px; font-weight: 800; padding: 10px 18px;
+    border-radius: 10px; display: flex; align-items: center; gap: 7px; box-shadow: 0 3px 8px rgba(47,111,214,.22); white-space: nowrap;
+  }
+  .btn-print-top:hover { background: #245CB8; }
+  .btn-print-top:active { transform: translateY(1px); }
+
+  /* ---------- 본문 레이아웃 ---------- */
+  .main { flex: 1; min-height: 0; display: grid; grid-template-columns: 350px minmax(0, 1fr); }
+  aside {
+    background: #FFFCF7; border-right: 1.5px solid var(--line); padding: 12px 18px 10px;
+    display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .aside-scroll {
+    flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 11px;
+    padding-right: 4px; margin-right: -8px; scrollbar-width: thin; scrollbar-color: #DCD5C7 transparent;
+  }
+  .sec-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 5px; letter-spacing: .2px; }
+  .sec-label .opt { font-weight: 600; color: #A59D91; }
+
+  .stage-list { display: flex; flex-direction: column; gap: 5px; }
+  .stage-item {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 12px; border-radius: 11px; border: 1.5px solid #ECE6DA; background: #fff;
+    font-size: 13.5px; font-weight: 700; color: #3E3932; text-align: left; transition: border-color .12s, background .12s;
+  }
+  .stage-item:hover { border-color: #DCD3C2; }
+  .stage-item.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-deep); font-weight: 900; }
+  .stage-left { display: inline-flex; align-items: center; min-width: 0; white-space: nowrap; }
+  .stage-num {
+    display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+    border-radius: 7px; background: #F1ECE2; font-size: 12px; font-weight: 800; margin-right: 8px; color: #5C554C; flex: 0 0 auto;
+  }
+  .stage-item.active .stage-num { background: var(--blue); color: #fff; }
+  .stage-tag { font-size: 11px; color: #9A9287; font-weight: 500; white-space: nowrap; flex: 0 0 auto; }
+  .stage-item.active .stage-tag { color: var(--blue-deep); font-weight: 700; }
+
+  .chip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .chip {
+    padding: 6px 3px; text-align: center; border-radius: 9px; border: 1.5px solid var(--line); background: #fff;
+    font-size: 12.5px; font-weight: 700; color: #4A443D; line-height: 1.5; min-height: 34px;
+    display: flex; align-items: center; justify-content: center; transition: background .12s, border-color .12s;
+  }
+  .chip:hover { border-color: #CFC6B5; }
+  .chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .mode-item {
+    padding: 8px 10px; border-radius: 9px; border: 1.5px solid var(--line); background: #fff;
+    font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 6px; color: #4A443D; text-align: left;
+  }
+  .mode-item.checked { border-color: #6B9BE8; background: var(--blue-soft); color: var(--blue-deep); }
+  .chk {
+    width: 16px; height: 16px; flex: 0 0 auto; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 900; border: 1.5px solid #C8C0B4; color: transparent;
+  }
+  .mode-item.checked .chk { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .ctl-options { display: flex; flex-direction: column; gap: 8px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; }
+  .pill-switch { display: inline-flex; background: #EFEAE0; border-radius: 8px; padding: 2px; gap: 2px; flex: 0 0 auto; }
+  .pill-switch button { font-size: 11px; font-weight: 700; padding: 5px 8px; border-radius: 6px; color: #6B645A; white-space: nowrap; }
+  .pill-switch button.on { background: #fff; color: #26231F; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  .switch { width: 40px; height: 23px; border-radius: 99px; background: #D9D2C5; position: relative; transition: background .15s; flex: 0 0 auto; }
+  .switch::after {
+    content: ""; position: absolute; left: 3px; top: 3px; width: 17px; height: 17px;
+    border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: left .15s;
+  }
+  .switch.on { background: var(--blue); }
+  .switch.on::after { left: 20px; }
+
+  .card-note {
+    font-size: 12.5px; line-height: 1.55; color: #6B645A; background: #F5F1E8;
+    border: 1.5px dashed #DDD4C3; border-radius: 10px; padding: 10px 12px;
+  }
+
+  .aside-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; }
+  .btn-regen {
+    width: 100%; padding: 11px; border-radius: 10px; border: 1.5px solid #D9D1C3; background: #fff;
+    font-size: 13.5px; font-weight: 800; color: #3E3932; transition: background .12s;
+  }
+  .btn-regen:hover { background: #FAF7F1; }
+  .btn-regen:active { transform: translateY(1px); }
+  .btn-save {
+    width: 100%; padding: 12px; border-radius: 10px; background: var(--blue); color: #fff;
+    font-size: 14px; font-weight: 800; box-shadow: 0 4px 10px rgba(47,111,214,.26); transition: background .12s;
+  }
+  .btn-save:hover { background: #245CB8; }
+  .btn-save:active { transform: translateY(1px); }
+
+  /* ---------- 오른쪽 미리보기 ---------- */
+  .canvas {
+    min-width: 0; padding: 16px 24px 18px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    background: #ECE7DC; background-image: radial-gradient(#D8D0C2 1px, transparent 1.2px); background-size: 18px 18px;
+    overflow: auto;
+  }
+  .preview-bar {
+    width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font-size: 12.5px; color: #6B645A; font-weight: 700;
+  }
+  .preview-bar span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .paper-frame { position: relative; flex: 0 0 auto; width: 560px; max-width: 100%; }
+  .paper {
+    width: 794px; height: 1123px; background: #fff; border-radius: 6px;
+    box-shadow: 0 14px 36px rgba(38,35,31,.16), 0 2px 6px rgba(38,35,31,.06);
+    padding: 38px 42px 44px; transform-origin: top left; overflow: hidden;
+  }
+  .canvas-hint { max-width: 560px; font-size: 11.5px; line-height: 1.7; color: #8E8678; text-align: center; }
+  .canvas-hint a { color: #4A6FA8; font-weight: 700; text-decoration: none; border-bottom: 1px dashed #A9BFE0; }
+  @media (min-width: 981px) { .canvas-hint { display: none; } }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px); background: #26231F; color: #fff;
+    font-size: 13px; font-weight: 700; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .18s, transform .18s; z-index: 60; white-space: nowrap;
+  }
+  .toast.show { opacity: .94; transform: translate(-50%, 0); }
+
+  /* =========================================================
+     A4 시트 (인쇄 내용) — 시트 폭 710px, 높이 1036px
+     ========================================================= */
+  .sheet { width: 710px; min-height: 1036px; display: flex; flex-direction: column; gap: 12px; transform-origin: top left; }
+  .sheet.cards { padding-top: 0; gap: 0; }
+
+  .p-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 3px solid var(--blue); padding-bottom: 11px; }
+  .p-head > div:first-child { min-width: 0; }
+  .p-kicker { font-size: 13px; font-weight: 800; color: var(--blue); letter-spacing: .2px; }
+  .p-title { font-size: 28px; font-weight: 900; color: #222; margin-top: 2px; letter-spacing: -.5px; line-height: 1.25; }
+  .p-head-right { flex: 0 0 auto; text-align: right; }
+  .p-meta { display: flex; gap: 14px; font-size: 14px; color: #555; font-weight: 600; white-space: nowrap; }
+  .p-line { display: inline-block; width: 82px; border-bottom: 1.6px solid #999; margin-left: 4px; }
+  .p-stars { font-size: 17px; letter-spacing: 3px; color: #DDD5C8; margin-top: 5px; }
+
+  .p-sec { display: flex; flex-direction: column; gap: 6px; }
+  .p-sec-title { font-size: 16.5px; font-weight: 800; color: var(--blue-deep); display: flex; align-items: center; gap: 8px; line-height: 1.3; }
+  .p-sec-num {
+    background: var(--blue); color: #fff; width: 23px; height: 23px; flex: 0 0 auto; border-radius: 50%;
+    font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .empty-state {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    font-size: 17px; font-weight: 700; color: #8E8678; text-align: center; line-height: 1.6;
+    border: 2px dashed #E3DCCF; border-radius: 16px; margin: 12px 0;
+  }
+
+  /* ---------- 1단계: 대·소문자 보기 ---------- */
+  .intro-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .intro-card {
+    border: 1.6px solid #D9E4F5; border-radius: 12px; background: #F8FBFF; padding: 5px 4px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; text-align: center;
+  }
+  .i-pair { font-family: "Nunito", "Noto Sans KR", sans-serif; font-weight: 900; line-height: 1.05; white-space: nowrap; }
+  .i-up { font-size: 44px; color: #2B5FB8; }
+  .i-low { font-size: 44px; color: #E0703E; margin-left: 3px; }
+  .i-word { font-family: "Nunito", "Noto Sans KR", sans-serif; font-size: 15px; font-weight: 800; color: #3B4B63; white-space: nowrap; line-height: 1.4; }
+  .i-emoji { font-family: "Noto Sans KR", sans-serif; margin-right: 3px; }
+  .i-ko { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+
+  /* ---------- 4선 노트 (SVG 가이드 + 기준선 정렬 글자) ---------- */
+  .paper[data-size="big"] { --t4-h: 60px; }
+  .paper[data-size="normal"] { --t4-h: 52px; }
+  .t4-grid { display: flex; flex-direction: column; gap: 6px; }
+  .t4-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .t4-cell {
+    position: relative; height: var(--t4-h); border: 1.5px solid #CBD8EA; border-radius: 8px; background: #fff; overflow: hidden;
+  }
+  .t4-cell.model { background: #F3F8FF; border-color: #8EB2E6; }
+  .t4-cell svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .t4-cell text { font-family: "Nunito", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; font-weight: 800; letter-spacing: 0; }
+  .t4-cell.model text { fill: #2B62C4; }
+  .t4-cell.guide text { fill: #9DB2CE; }
+  .t4-cell.faint text { fill: #D6E0EF; }
+  .t4-cell.blank text { fill: transparent; }
+
+  /* ---------- 2단계: 첫소리 고르기 ---------- */
+  .fs-example {
+    display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+    border: 1.6px dashed #F3B79E; background: #FFF8F4; border-radius: 10px; padding: 3px 11px 3px 8px;
+    font-family: "Nunito", "Noto Sans KR", sans-serif; font-size: 15px; font-weight: 800; color: #3B4B63; line-height: 1.5;
+  }
+  .ex-badge { font-family: "Noto Sans KR", sans-serif; font-size: 11px; font-weight: 800; color: #C2502A; background: #FFEFE7; border: 1px solid #FFC9B3; border-radius: 6px; padding: 0 6px; line-height: 1.6; }
+  .ex-emoji { font-family: "Noto Sans KR", sans-serif; font-size: 20px; }
+  .ex-arrow { color: #B58A79; }
+  .ex-choices, .fs-choices { display: inline-flex; gap: 4px; align-items: center; }
+  .choice {
+    width: 26px; height: 26px; border-radius: 50%; border: 1.6px solid #B9C7DD; background: #F7FAFF;
+    display: inline-flex; align-items: center; justify-content: center; font-family: "Nunito", sans-serif;
+    font-size: 15px; font-weight: 900; color: #3B4B63; line-height: 1; flex: 0 0 auto;
+  }
+  .choice.circled { border: 2.2px dashed var(--coral); background: #FFF3EC; color: var(--coral-deep); box-shadow: 0 0 0 2px #FFF8F4; }
+  .fs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+  .fs-card {
+    border: 1.6px solid #D9E4F5; border-radius: 12px; background: #fff; padding: 5px 12px; height: 74px;
+    display: flex; align-items: center; gap: 11px; min-width: 0;
+  }
+  .fs-emoji { font-size: 34px; line-height: 1; flex: 0 0 auto; }
+  .fs-mid { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+  .fs-word {
+    font-family: "Nunito", "Noto Sans KR", sans-serif; font-size: 24px; font-weight: 900; letter-spacing: .5px;
+    color: #26231F; line-height: 1.05; display: inline-flex; align-items: center; gap: 1px; white-space: nowrap;
+  }
+  .fs-word .qblank { width: 27px; height: 29px; border-radius: 7px; }
+
+  /* ---------- 2단계: 대·소문자 찾기 ---------- */
+  .find-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .find-card {
+    position: relative; height: 56px; border: 1.6px solid #D9E4F5; border-radius: 12px; background: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .find-card.example { background: #FFF8F4; border-color: #F3B79E; }
+  .f-letter { font-family: "Nunito", sans-serif; font-size: 33px; font-weight: 900; line-height: 1; color: #2B5FB8; }
+  .f-letter.low { color: #E0703E; }
+  .f-letter.marked { border: 2.3px dashed var(--coral); border-radius: 50%; padding: 2px 11px 3px; }
+  .f-badge {
+    position: absolute; left: 6px; top: 4px; font-size: 10px; font-weight: 800; color: #C2502A;
+    background: #FFEFE7; border: 1px solid #FFC9B3; border-radius: 6px; padding: 0 5px; line-height: 1.6;
+  }
+
+  /* ---------- 빈칸 (공통) ---------- */
+  .qblank {
+    display: inline-flex; width: 32px; height: 36px; border: 2px dashed #7FA7DD; border-radius: 8px;
+    background: #F3F8FF; flex: 0 0 auto; margin: 0 2px; vertical-align: middle;
+  }
+  .qblank.mini { width: 28px; height: 31px; border-radius: 7px; margin: 0 1px; }
+  .quiz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .quiz-item {
+    border: 1.6px solid #D9E4F5; border-radius: 12px; padding: 6px 14px; height: 62px; background: #fff;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .quiz-item.seq { justify-content: center; }
+  .seq-row { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .seq-tile {
+    width: 30px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+    font-family: "Nunito", sans-serif; font-size: 24px; font-weight: 900; color: #2B5FB8; line-height: 1; border-bottom: 2px solid #D9E4F5;
+  }
+
+  /* ---------- 3·4단계: 낱말 보기 / 빈칸 / 매칭 ---------- */
+  .word-intro-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .word-intro { border: 1.6px solid #D9E4F5; border-radius: 12px; background: #F8FBFF; padding: 5px 3px 6px; text-align: center; }
+  .word-intro .wi { font-size: 33px; line-height: 1.18; }
+  .word-intro .wt {
+    font-family: "Nunito", "Noto Sans KR", sans-serif; font-size: 22px; font-weight: 900; letter-spacing: .4px;
+    color: #26231F; line-height: 1.35; white-space: nowrap;
+  }
+  .word-intro .wt .hl {
+    display: inline-block; border: 2.2px dashed var(--coral); border-radius: 50%; padding: 0 4px; color: #C2502A; line-height: 1.15;
+  }
+  .wko { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.45; }
+  .quiz-item.wblank { justify-content: flex-start; gap: 11px; height: 68px; padding: 5px 13px; }
+  .wb-emoji { font-size: 37px; line-height: 1; flex: 0 0 auto; }
+  .wb-main { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
+  .wb-word {
+    font-family: "Nunito", "Noto Sans KR", sans-serif; font-size: 27px; font-weight: 900; letter-spacing: .5px;
+    color: #26231F; line-height: 1.1; display: inline-flex; align-items: center; white-space: nowrap;
+  }
+  .wb-ko { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 78px; }
+  .match-col { display: flex; flex-direction: column; }
+  .match-cell {
+    position: relative; height: 42px; display: flex; align-items: center; justify-content: center;
+    border-bottom: 1.5px dashed #E3E8F1; line-height: 1; color: #26231F;
+  }
+  .match-col.left .match-cell { justify-content: flex-end; padding-right: 22px; }
+  .match-col.right .match-cell { justify-content: flex-start; padding-left: 22px; }
+  .match-col.left .match-cell::after {
+    content: ""; position: absolute; right: -7px; top: 50%; width: 9px; height: 9px; border-radius: 50%;
+    background: #F5A47C; transform: translateY(-50%);
+  }
+  .match-col.right .match-cell::before {
+    content: ""; position: absolute; left: -7px; top: 50%; width: 9px; height: 9px; border-radius: 50%;
+    background: #6BA3E8; transform: translateY(-50%);
+  }
+  .m-upper { font-family: "Nunito", sans-serif; font-size: 30px; font-weight: 900; color: #2B5FB8; }
+  .m-lower { font-family: "Nunito", sans-serif; font-size: 30px; font-weight: 900; color: #E0703E; }
+  .m-word { font-family: "Nunito", sans-serif; font-size: 24px; font-weight: 900; letter-spacing: .4px; }
+  .m-emoji { font-size: 31px; line-height: 1.1; }
+
+  /* ---------- 5단계: 카드 페이지 ---------- */
+  .card-sheet { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .card-strip { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 700; color: #8A8378; padding: 2px; }
+  .card-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); border: 1.8px dashed #BFB7A8; background: #fff; }
+  .hcard { position: relative; border-right: 1.6px dashed #BFB7A8; border-bottom: 1.6px dashed #BFB7A8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .hcard:nth-child(2n) { border-right: none; }
+  .hcard:nth-child(n+7) { border-bottom: none; }
+  .hcard .cut { position: absolute; left: 10px; top: 7px; font-size: 15px; color: #B5AC9C; }
+  .hcard .h-emoji { font-size: 62px; line-height: 1.1; }
+  .hcard .h-word { font-family: "Nunito", sans-serif; font-weight: 900; letter-spacing: .6px; color: #1E3A66; line-height: 1.12; }
+  .hcard .h-ko { font-size: 15px; font-weight: 700; color: #7B746A; line-height: 1.3; }
+
+  .p-foot {
+    margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 14px;
+    font-size: 11.5px; color: #9A9287; border-top: 1.5px solid #ECE6DA; padding-top: 7px; line-height: 1.45;
+  }
+  .p-foot > span:first-child { flex: 0 0 auto; }
+  .p-foot .ans { color: #6E675D; font-weight: 700; text-align: right; flex: 1; min-width: 0; }
+
+  /* 보통 글씨(초등)에서 조금 더 작게 */
+  .paper[data-size="normal"] .i-up, .paper[data-size="normal"] .i-low { font-size: 38px; }
+  .paper[data-size="normal"] .word-intro .wt { font-size: 20px; }
+  .paper[data-size="normal"] .wb-word { font-size: 25px; }
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 980px) {
+    .app { height: auto; overflow: visible; display: block; }
+    .topbar { position: sticky; top: 0; z-index: 30; min-height: 58px; padding: 8px 14px; }
+    .brand-logo { width: 34px; height: 34px; font-size: 19px; border-radius: 10px; }
+    .brand-title { font-size: 16px; }
+    .brand-sub { font-size: 11px; }
+    .badge { display: none; }
+    .btn-print-top { padding: 9px 12px; font-size: 13px; }
+    .main { display: block; }
+    aside { border-right: none; border-bottom: 1.5px solid var(--line); padding: 14px 14px 12px; }
+    .aside-scroll { overflow: visible; margin-right: 0; padding-right: 0; }
+    .canvas { overflow: visible; padding: 14px 12px 30px; }
+  }
+  @media (max-width: 760px) {
+    .series-nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .brand-sub { display: none; }
+    .preview-bar { font-size: 11px; }
+  }
+
+  /* ---------- 인쇄: A4 세로 1장만 깔끔하게 ---------- */
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    html, body { background: #fff !important; height: auto !important; overflow: visible !important; }
+    .app { display: block !important; height: auto !important; overflow: visible !important; }
+    .topbar, aside, .preview-bar, .canvas-hint, .toast, .series-nav { display: none !important; }
+    .main { display: block !important; }
+    .canvas { display: block !important; background: none !important; background-image: none !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+    .paper-frame { width: auto !important; height: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .paper {
+      width: 710px !important; height: 1036px !important; padding: 0 !important; margin: 0 !important;
+      border-radius: 0 !important; box-shadow: none !important; transform: none !important; overflow: hidden !important;
+      page-break-inside: avoid; break-inside: avoid;
+    }
+    .sheet { min-height: 1036px !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">A</div>
+      <div>
+        <div class="brand-title">우리 아이 영어 프린트</div>
+        <div class="brand-sub">5~7세 · 초등 저학년 · A4 무제한 자동 생성</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <nav class="series-nav" aria-label="자매 학습지">
+        <a class="series-link" href="https://cikhan.github.io/hangul-print/" target="_blank" rel="noopener">📘 한글 프린트</a>
+        <a class="series-link" href="https://cikhan.github.io/korea-history/" target="_blank" rel="noopener">🏛 한국사 놀이터</a>
+      </nav>
+      <span class="badge">● 오프라인 · 광고 없음</span>
+      <button type="button" class="btn-print-top" id="btnPrintTop" title="인쇄 창에서 ‘PDF로 저장’을 고르면 A4 PDF로 저장돼요">🖨️ A4 인쇄하기</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside>
+      <div class="aside-scroll">
+        <section class="ctl">
+          <div class="sec-label">1. 학습 단계 선택</div>
+          <div class="stage-list" id="stageList"></div>
+        </section>
+
+        <section class="ctl">
+          <div class="sec-label" id="chipLabel">2. 알파벳 묶음 고르기</div>
+          <div class="chip-grid" id="chipGrid"></div>
+        </section>
+
+        <section class="ctl" id="modeSec">
+          <div class="sec-label">3. 문제 구성 <span class="opt">(복수 선택)</span></div>
+          <div class="mode-grid" id="modeGrid"></div>
+        </section>
+
+        <section class="ctl" id="cardNoteSec" hidden>
+          <div class="sec-label">3. 카드 안내</div>
+          <div class="card-note">단어 카드 8장이 한 장에 자동으로 섞여 들어가요.<br>‘같은 단계 새 문제 뽑기’를 누르면 다른 카드가 나와요.</div>
+        </section>
+
+        <section class="ctl" id="optSec">
+          <div class="sec-label">4. 인쇄 옵션</div>
+          <div class="ctl-options">
+            <div class="toggle-row" id="fontRow">
+              <span>글씨 크기</span>
+              <div class="pill-switch" id="fontSwitch" role="group" aria-label="글씨 크기">
+                <button type="button" data-font="big" class="on">큰 글씨 (5~7세)</button>
+                <button type="button" data-font="normal">보통 (초등)</button>
+              </div>
+            </div>
+            <div class="toggle-row" id="metaRow">
+              <span>이름 · 날짜 · 별 스티커 칸</span>
+              <button type="button" class="switch on" id="metaSwitch" role="switch" aria-checked="true" aria-label="이름 · 날짜 · 별 스티커 칸"></button>
+            </div>
+            <div class="toggle-row" id="hintRow">
+              <span>한글 뜻 힌트</span>
+              <button type="button" class="switch on" id="hintSwitch" role="switch" aria-checked="true" aria-label="한글 뜻 힌트"></button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="aside-actions">
+        <button type="button" class="btn-regen" id="btnRegen">🔄 같은 단계 새 문제 뽑기</button>
+        <button type="button" class="btn-save" id="btnPrint">🖨️ 이대로 A4 PDF 저장 · 인쇄</button>
+      </div>
+    </aside>
+
+    <section class="canvas" id="canvas">
+      <div class="preview-bar" id="previewBar">
+        <span>미리보기 · 1 / 1 페이지 (A4 세로 210×297mm)</span>
+        <span id="pbRight"></span>
+      </div>
+      <div class="paper-frame" id="paperFrame">
+        <article class="paper" id="paper" data-size="big">
+          <div class="sheet" id="sheet"></div>
+        </article>
+      </div>
+      <div class="canvas-hint">
+        💡 인쇄 창에서 ‘PDF로 저장’을 고르면 A4 PDF 파일로도 저장돼요. 색이 그대로 나오도록 ‘배경 그래픽’이 켜져 있는지 확인해 주세요.<br>
+        함께 쓰면 좋아요 · <a href="https://cikhan.github.io/hangul-print/" target="_blank" rel="noopener">📘 한글 프린트</a> · <a href="https://cikhan.github.io/korea-history/" target="_blank" rel="noopener">🏛 한국사 놀이터</a>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     난수(시드 고정) 도우미
+     ========================================================= */
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rng) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function sample(arr, n, rng) { return shuffle(arr, rng).slice(0, n); }
+  /* 원래 순서를 지켜서 n개 고르기 */
+  function pickOrdered(arr, n, rng) {
+    if (n >= arr.length) return arr.slice();
+    var idx = arr.map(function (_, i) { return i; });
+    var chosen = [];
+    for (var k = 0; k < n; k++) {
+      var j = k + Math.floor(rng() * (idx.length - k));
+      var tmp = idx[k]; idx[k] = idx[j]; idx[j] = tmp;
+      chosen.push(idx[k]);
+    }
+    chosen.sort(function (a, b) { return a - b; });
+    return chosen.map(function (i) { return arr[i]; });
+  }
+  function derange(list, original, rng) {
+    var out = list;
+    for (var t = 0; t < 10; t++) {
+      var same = out.some(function (x, i) { return x === original[i]; });
+      if (!same) break;
+      out = shuffle(list, rng);
+    }
+    if (list.length === 2 && out[0] === original[0]) out = [list[1], list[0]];
+    return out;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* =========================================================
+     데이터
+     ========================================================= */
+  var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  function rangeLetters(a, b) {
+    var out = [];
+    for (var i = a.charCodeAt(0); i <= b.charCodeAt(0); i++) out.push(String.fromCharCode(i));
+    return out;
+  }
+
+  /* 알파벳 + 대표 낱말 (첫소리 파닉스) — X는 첫소리 대상에서 제외(box의 끝소리) */
+  var ALPHABET = [
+    { c: 'A', w: 'apple', k: '사과', e: '🍎' },
+    { c: 'B', w: 'ball', k: '공', e: '⚽' },
+    { c: 'C', w: 'cat', k: '고양이', e: '🐱' },
+    { c: 'D', w: 'dog', k: '강아지', e: '🐶' },
+    { c: 'E', w: 'egg', k: '달걀', e: '🥚' },
+    { c: 'F', w: 'fish', k: '물고기', e: '🐟' },
+    { c: 'G', w: 'grapes', k: '포도', e: '🍇' },
+    { c: 'H', w: 'hat', k: '모자', e: '🎩' },
+    { c: 'I', w: 'insect', k: '곤충', e: '🐛' },
+    { c: 'J', w: 'juice', k: '주스', e: '🧃' },
+    { c: 'K', w: 'kite', k: '연', e: '🪁' },
+    { c: 'L', w: 'lion', k: '사자', e: '🦁' },
+    { c: 'M', w: 'monkey', k: '원숭이', e: '🐵' },
+    { c: 'N', w: 'nose', k: '코', e: '👃' },
+    { c: 'O', w: 'orange', k: '오렌지', e: '🍊' },
+    { c: 'P', w: 'pig', k: '돼지', e: '🐷' },
+    { c: 'Q', w: 'queen', k: '여왕', e: '👑' },
+    { c: 'R', w: 'rabbit', k: '토끼', e: '🐰' },
+    { c: 'S', w: 'sun', k: '해', e: '☀️' },
+    { c: 'T', w: 'tiger', k: '호랑이', e: '🐯' },
+    { c: 'U', w: 'umbrella', k: '우산', e: '☂️' },
+    { c: 'V', w: 'van', k: '밴', e: '🚐' },
+    { c: 'W', w: 'water', k: '물', e: '💧' },
+    { c: 'X', w: 'box', k: '상자', e: '📦' },
+    { c: 'Y', w: 'yellow', k: '노랑', e: '🟡' },
+    { c: 'Z', w: 'zebra', k: '얼룩말', e: '🦓' }
+  ];
+  function alphaInfo(c) {
+    for (var i = 0; i < ALPHABET.length; i++) if (ALPHABET[i].c === c) return ALPHABET[i];
+    return null;
+  }
+  /* 보기 예시로 쓸 알파벳 순서(첫소리 카드의 정답과 겹치지 않게 고름) */
+  var EX_ORDER = ['C', 'S', 'F', 'M', 'D', 'P', 'O', 'Q', 'T', 'B', 'G', 'H', 'J', 'K', 'L', 'N', 'R', 'U', 'V', 'W', 'Y', 'Z', 'A', 'E', 'I'];
+
+  /* 단모음 CVC 낱말 (a / e / i / o / u) — 모두 3글자, 가운데가 단모음 */
+  var CVC_RAW = {
+    a: [['cat', '고양이', '🐱'], ['hat', '모자', '🎩'], ['bat', '박쥐', '🦇'], ['map', '지도', '🗺️'], ['bag', '가방', '🎒'], ['jam', '잼', '🍓'], ['van', '밴', '🚐'], ['pan', '프라이팬', '🍳']],
+    e: [['bed', '침대', '🛏️'], ['hen', '암탉', '🐔'], ['pen', '펜', '🖊️'], ['ten', '열', '🔟'], ['net', '그물', '🥅'], ['web', '거미줄', '🕸️'], ['leg', '다리', '🦵'], ['jet', '비행기', '✈️']],
+    i: [['pig', '돼지', '🐷'], ['pin', '핀', '📌'], ['lip', '입술', '💋'], ['six', '여섯', '6️⃣'], ['kid', '아이', '🧒'], ['fin', '지느러미', '🐟'], ['wig', '가발', '💇'], ['win', '우승', '🏆']],
+    o: [['dog', '강아지', '🐶'], ['fox', '여우', '🦊'], ['box', '상자', '📦'], ['pot', '냄비', '🍲'], ['mop', '대걸레', '🧹'], ['log', '통나무', '🪵'], ['dot', '점', '🟢'], ['cop', '경찰', '👮']],
+    u: [['sun', '해', '☀️'], ['cup', '컵', '☕'], ['bus', '버스', '🚌'], ['bug', '벌레', '🐞'], ['nut', '견과류', '🥜'], ['tub', '욕조', '🛁'], ['hug', '안아주기', '🤗'], ['cut', '자르기', '✂️']]
+  };
+  var CVC_WORDS = {};
+  ['a', 'e', 'i', 'o', 'u'].forEach(function (v) {
+    CVC_WORDS[v] = CVC_RAW[v].map(function (t) { return { w: t[0], k: t[1], e: t[2], v: v }; });
+  });
+  var VOWEL_INFO = [
+    { v: 'a', label: 'a · 애' },
+    { v: 'e', label: 'e · 에' },
+    { v: 'i', label: 'i · 이' },
+    { v: 'o', label: 'o · 아' },
+    { v: 'u', label: 'u · 어' },
+    { v: 'mix', label: '섞기' }
+  ];
+
+  /* 4단계·5단계: 기초 영단어 7가지 주제 (주제별 8~10단어) */
+  var THEMES = [
+    { id: 'animal', label: '동물', words: [
+      ['cat', '고양이', '🐱'], ['dog', '강아지', '🐶'], ['lion', '사자', '🦁'], ['tiger', '호랑이', '🐯'],
+      ['elephant', '코끼리', '🐘'], ['rabbit', '토끼', '🐰'], ['monkey', '원숭이', '🐵'], ['bear', '곰', '🐻']
+    ] },
+    { id: 'food', label: '과일·음식', words: [
+      ['apple', '사과', '🍎'], ['banana', '바나나', '🍌'], ['orange', '오렌지', '🍊'], ['grapes', '포도', '🍇'],
+      ['milk', '우유', '🥛'], ['bread', '빵', '🍞'], ['egg', '달걀', '🥚'], ['cake', '케이크', '🍰']
+    ] },
+    { id: 'color', label: '색깔', words: [
+      ['red', '빨강', '🔴'], ['yellow', '노랑', '🟡'], ['green', '초록', '🟢'], ['blue', '파랑', '🔵'],
+      ['purple', '보라', '🟣'], ['pink', '분홍', '🌸'], ['black', '검정', '⚫'], ['white', '하양', '⚪']
+    ] },
+    { id: 'number', label: '숫자 1~10', words: [
+      ['one', '하나', '1️⃣'], ['two', '둘', '2️⃣'], ['three', '셋', '3️⃣'], ['four', '넷', '4️⃣'], ['five', '다섯', '5️⃣'],
+      ['six', '여섯', '6️⃣'], ['seven', '일곱', '7️⃣'], ['eight', '여덟', '8️⃣'], ['nine', '아홉', '9️⃣'], ['ten', '열', '🔟']
+    ] },
+    { id: 'family', label: '가족', words: [
+      ['mom', '엄마', '👩'], ['dad', '아빠', '👨'], ['sister', '자매', '👧'], ['brother', '형제', '👦'],
+      ['grandma', '할머니', '👵'], ['grandpa', '할아버지', '👴'], ['baby', '아기', '👶'], ['family', '가족', '👨‍👩‍👧‍👦']
+    ] },
+    { id: 'body', label: '몸·얼굴', words: [
+      ['eye', '눈', '👁️'], ['nose', '코', '👃'], ['mouth', '입', '👄'], ['ear', '귀', '👂'],
+      ['hand', '손', '✋'], ['foot', '발', '🦶'], ['hair', '머리카락', '💇'], ['arm', '팔', '💪']
+    ] },
+    { id: 'everyday', label: '탈것·일상', words: [
+      ['car', '자동차', '🚗'], ['bus', '버스', '🚌'], ['bike', '자전거', '🚲'], ['train', '기차', '🚆'],
+      ['plane', '비행기', '✈️'], ['boat', '배', '⛵'], ['book', '책', '📖'], ['cup', '컵', '🥤']
+    ] }
+  ];
+
+  /* 단계별 칩 */
+  var S1_CHIPS = [
+    { label: 'A~G', items: rangeLetters('A', 'G') },
+    { label: 'H~N', items: rangeLetters('H', 'N') },
+    { label: 'O~U', items: rangeLetters('O', 'U') },
+    { label: 'V~Z', items: rangeLetters('V', 'Z') },
+    { label: '랜덤 섞기', items: null }
+  ];
+  var S2_CHIPS = [
+    { label: 'A~F', items: rangeLetters('A', 'F') },
+    { label: 'G~L', items: rangeLetters('G', 'L') },
+    { label: 'M~R', items: rangeLetters('M', 'R') },
+    { label: 'S~Z', items: rangeLetters('S', 'Z') },
+    { label: '랜덤 섞기', items: null }
+  ];
+  var S3_CHIPS = VOWEL_INFO.map(function (v) { return { label: v.label }; });
+  var S4_CHIPS = THEMES.map(function (t) { return { label: t.label }; });
+  var S5_CHIPS = THEMES.map(function (t) { return { label: t.label + ' 카드' }; });
+
+  var STAGES = [
+    { id: 1, name: '알파벳 대·소문자', tag: 'A~Z 4선 쓰기' },
+    { id: 2, name: '짝짓기 · 첫소리', tag: 'Aa 선긋기 · 파닉스' },
+    { id: 3, name: '단모음 CVC', tag: 'a e i o u 3글자' },
+    { id: 4, name: '기초 영단어', tag: '7가지 주제' },
+    { id: 5, name: '영어 단어 카드', tag: '2×4 잘라 쓰기' }
+  ];
+  var STAGE_META = {
+    1: { chipLabel: '2. 알파벳 묶음 고르기' },
+    2: { chipLabel: '2. 알파벳 묶음 고르기' },
+    3: { chipLabel: '2. 모음 고르기' },
+    4: { chipLabel: '2. 주제 고르기' },
+    5: { chipLabel: '2. 카드 주제 고르기' }
+  };
+  function chipsForStage(stage) {
+    if (stage === 1) return S1_CHIPS;
+    if (stage === 2) return S2_CHIPS;
+    if (stage === 3) return S3_CHIPS;
+    if (stage === 4) return S4_CHIPS;
+    return S5_CHIPS;
+  }
+  function modeLabels() {
+    var s = state.stage;
+    if (s === 1) return ['대·소문자 보기', '4선 따라쓰기', '빠진 알파벳', '대·소문자 짝찾기'];
+    if (s === 2) return ['대·소문자 선긋기', '첫소리 고르기', '4선 따라쓰기', '대·소문자 찾기'];
+    if (s === 3) return ['낱말 읽기', '4선 따라쓰기', '모음 빈칸', '낱말·그림 짝'];
+    if (s === 4) return ['낱말 보기', '4선 따라쓰기', '빈칸 채우기', '낱말·그림 짝'];
+    return null;
+  }
+
+  /* =========================================================
+     상태
+     ========================================================= */
+  var DEFAULT_SEED = 261229;
+  var state = { stage: 1, chipIdx: 0, modes: [true, true, true, true], font: 'big', meta: true, hint: true, seed: DEFAULT_SEED };
+  var STORE_KEY = 'englishPrint.v1';
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || typeof s !== 'object') return null;
+      var out = {
+        stage: [1, 2, 3, 4, 5].indexOf(s.stage) >= 0 ? s.stage : 1,
+        chipIdx: 0,
+        modes: Array.isArray(s.modes) && s.modes.length === 4 ? s.modes.map(Boolean) : [true, true, true, true],
+        font: s.font === 'normal' ? 'normal' : 'big',
+        meta: typeof s.meta === 'boolean' ? s.meta : true,
+        hint: typeof s.hint === 'boolean' ? s.hint : true,
+        seed: typeof s.seed === 'number' ? (s.seed >>> 0) : DEFAULT_SEED
+      };
+      var max = chipsForStage(out.stage).length;
+      out.chipIdx = (typeof s.chipIdx === 'number' && s.chipIdx >= 0 && s.chipIdx < max) ? s.chipIdx : 0;
+      return out;
+    } catch (e) { return null; }
+  }
+
+  /* =========================================================
+     HTML 조각 만들기
+     ========================================================= */
+  var measureCtx = null;
+  function fitFontSize(text, maxF, maxW) {
+    try {
+      if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d');
+      measureCtx.font = '800 100px Nunito, "Noto Sans KR", sans-serif';
+      var w100 = measureCtx.measureText(text).width;
+      if (!w100 || !isFinite(w100)) w100 = text.length * 55;
+      return Math.min(maxF, maxW / (w100 / 100));
+    } catch (e) {
+      return Math.min(maxF, maxW / (text.length * 0.56));
+    }
+  }
+
+  /* 4선 노트 한 칸: SVG 선(기준선 정렬) + 글자 */
+  var T4_H = { big: 60, normal: 52 };
+  function t4CellHtml(text, kind) {
+    var H = T4_H[state.font] || 60;
+    var pad = 4;
+    var band = H - pad * 2;
+    var fmax = band / 0.92;              /* cap(0.72) + descender(0.20) */
+    var f = fitFontSize(text, fmax, 158);
+    var baseline = pad + 0.72 * fmax;
+    var mid = baseline - 0.50 * fmax;
+    var bottom = H - pad;
+    var top = pad;
+    var lines =
+      '<line x1="0" y1="' + top.toFixed(1) + '" x2="100%" y2="' + top.toFixed(1) + '" stroke="#C7D6EA" stroke-width="1"/>' +
+      '<line x1="0" y1="' + mid.toFixed(1) + '" x2="100%" y2="' + mid.toFixed(1) + '" stroke="#8FB2DD" stroke-width="1.1" stroke-dasharray="4 3"/>' +
+      '<line x1="0" y1="' + baseline.toFixed(1) + '" x2="100%" y2="' + baseline.toFixed(1) + '" stroke="#EE9C7D" stroke-width="1.4"/>' +
+      '<line x1="0" y1="' + bottom.toFixed(1) + '" x2="100%" y2="' + bottom.toFixed(1) + '" stroke="#C7D6EA" stroke-width="1"/>' +
+      '<line x1="6" y1="' + bottom.toFixed(1) + '" x2="' + (6 + (bottom - top) * 0.22).toFixed(1) + '" y2="' + top.toFixed(1) + '" stroke="#DCE7F7" stroke-width="1.2" stroke-dasharray="2 3"/>' +
+      '<line x1="93%" y1="' + bottom.toFixed(1) + '" x2="87%" y2="' + top.toFixed(1) + '" stroke="#DCE7F7" stroke-width="1.2" stroke-dasharray="2 3"/>';
+    var txt = '<text x="50%" y="' + baseline.toFixed(1) + '" text-anchor="middle" font-size="' + f.toFixed(1) + '">' + esc(text) + '</text>';
+    return '<div class="t4-cell ' + kind + '"><svg aria-hidden="true">' + lines + txt + '</svg></div>';
+  }
+  function t4Grid(rows) {
+    var kinds = ['model', 'guide', 'faint', 'blank'];
+    return '<div class="t4-grid">' + rows.map(function (r) {
+      return '<div class="t4-row">' + kinds.map(function (k) { return t4CellHtml(r, k); }).join('') + '</div>';
+    }).join('') + '</div>';
+  }
+  function wordBlank(word, idx) {
+    return Array.from(word).map(function (ch, i) {
+      return i === idx ? '<span class="qblank mini"></span>' : '<span>' + esc(ch) + '</span>';
+    }).join('');
+  }
+  function wordHighlight(word, idx, cls) {
+    return Array.from(word).map(function (ch, i) {
+      return i === idx ? '<span class="' + (cls || 'hl') + '">' + esc(ch) + '</span>' : '<span>' + esc(ch) + '</span>';
+    }).join('');
+  }
+  function matchGrid(leftHtml, rightHtml) {
+    return '<div class="match-grid">' +
+      '<div class="match-col left">' + leftHtml.map(function (h) { return '<div class="match-cell">' + h + '</div>'; }).join('') + '</div>' +
+      '<div class="match-col right">' + rightHtml.map(function (h) { return '<div class="match-cell">' + h + '</div>'; }).join('') + '</div>' +
+      '</div>';
+  }
+
+  /* =========================================================
+     단계별 시트 빌더 (내용은 시드로 고정 → 옵션을 바꿔도 문제는 그대로)
+     ========================================================= */
+  function buildStage1(rng) {
+    var chip = S1_CHIPS[state.chipIdx];
+    var pool = chip.items || LETTERS;
+    var chosen = pickOrdered(pool, 4, rng);
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0], title: '대문자와 소문자를 소리 내어 읽어 봐요',
+      body: '<div class="intro-row">' + chosen.map(function (c) {
+        var it = alphaInfo(c);
+        return '<div class="intro-card"><div class="i-pair"><span class="i-up">' + c + '</span><span class="i-low">' + c.toLowerCase() + '</span></div>' +
+          '<div class="i-word"><span class="i-emoji">' + it.e + '</span>' + esc(it.w) + '</div>' +
+          (state.hint ? '<div class="i-ko">' + it.k + '</div>' : '') + '</div>';
+      }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[1], title: '4선을 따라 대문자와 소문자를 써 봐요',
+      body: t4Grid(chosen.map(function (c) { return c + c.toLowerCase(); }))
+    });
+
+    var missOrder = shuffle(chosen, rng);
+    var missing = [];
+    var seqBody = missOrder.map(function (c) {
+      var idx = LETTERS.indexOf(c);
+      var pos = Math.floor(rng() * 5);
+      var start = idx - pos;
+      if (start < 0) start = 0;
+      if (start > LETTERS.length - 5) start = LETTERS.length - 5;
+      var win = LETTERS.slice(start, start + 5);
+      var blankAt = idx - start;
+      missing.push(c);
+      return '<div class="quiz-item seq"><span class="seq-row">' + win.map(function (x, i) {
+        return i === blankAt ? '<span class="qblank"></span>' : '<span class="seq-tile">' + x + '</span>';
+      }).join('') + '</span></div>';
+    }).join('');
+    sections.push({
+      on: state.modes[2], title: '빠진 알파벳을 순서대로 찾아 써 봐요',
+      body: '<div class="quiz-grid">' + seqBody + '</div>'
+    });
+
+    var baseLow = chosen.map(function (c) { return c.toLowerCase(); });
+    var lowers = derange(shuffle(baseLow, rng), baseLow, rng);
+    sections.push({
+      on: state.modes[3], title: '대문자와 소문자를 선으로 이어 보세요',
+      body: matchGrid(
+        chosen.map(function (c) { return '<span class="m-upper">' + c + '</span>'; }),
+        lowers.map(function (c) { return '<span class="m-lower">' + c + '</span>'; })
+      )
+    });
+
+    var ans = [];
+    if (state.modes[2]) ans.push('빈칸: ' + missing.join(' / '));
+    if (state.modes[3]) ans.push('짝: ' + chosen.map(function (c) { return c + '-' + c.toLowerCase(); }).join(', '));
+    return {
+      kicker: '1단계 · 알파벳 대·소문자 (' + chip.label + ')',
+      title: '알파벳 ‘' + chosen.join(', ') + '’를 써 봐요',
+      preview: '1단계 · ' + chip.label + ' (' + chosen.join(' ') + ')',
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: { type: 'stage1', chosen: chosen, missing: missing, lowers: lowers }
+    };
+  }
+
+  function buildStage2(rng) {
+    var chip = S2_CHIPS[state.chipIdx];
+    var items = chip.items || LETTERS;
+    var quizPool = items.filter(function (c) { return c !== 'X'; });
+
+    /* 1) 대·소문자 선긋기 */
+    var matchLetters = pickOrdered(items, 4, rng);
+    var baseLow = matchLetters.map(function (c) { return c.toLowerCase(); });
+    var lowers = derange(shuffle(baseLow, rng), baseLow, rng);
+
+    /* 2) 첫소리 고르기 — 보기 예시 1개에만 동그라미, 문제 카드에는 표시 없음 */
+    var quizLetters = pickOrdered(quizPool, 4, rng);
+    var quizData = quizLetters.map(function (c) {
+      var it = alphaInfo(c);
+      var choices = [c];
+      while (choices.length < 3) {
+        var d = LETTERS[Math.floor(rng() * 26)];
+        if (choices.indexOf(d) < 0) choices.push(d);
+      }
+      choices = shuffle(choices, rng);
+      return { letter: c, word: it.w, ko: it.k, emoji: it.e, choices: choices };
+    });
+    var exLetter = null;
+    for (var i = 0; i < EX_ORDER.length; i++) {
+      if (quizLetters.indexOf(EX_ORDER[i]) < 0) { exLetter = EX_ORDER[i]; break; }
+    }
+    if (!exLetter) exLetter = 'C';
+    var exInfo = alphaInfo(exLetter);
+    var exChoices = [exLetter];
+    while (exChoices.length < 3) {
+      var ed = LETTERS[Math.floor(rng() * 26)];
+      if (exChoices.indexOf(ed) < 0) exChoices.push(ed);
+    }
+    exChoices = shuffle(exChoices, rng);
+
+    /* 3) 4선 따라쓰기: 대·소문자 짝 */
+    var traceLetters = pickOrdered(items, 4, rng);
+
+    /* 4) 대·소문자 찾기: 보기 카드 1장만 미리 동그라미 */
+    var findPool = quizPool.filter(function (c) { return quizLetters.indexOf(c) < 0; });
+    if (!findPool.length) findPool = quizPool;
+    var target = findPool[Math.floor(rng() * findPool.length)];
+    var tLow = target.toLowerCase();
+    var dist = [];
+    var offs = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7];
+    for (var k = 0; k < offs.length && dist.length < 4; k++) {
+      var idx = LETTERS.indexOf(target) + offs[k];
+      if (idx < 0 || idx >= 26) continue;
+      dist.push(LETTERS[idx]);
+    }
+    var exampleCard = { ch: target, low: false, target: true, example: true };
+    var restCards = [
+      { ch: tLow, low: true, target: true },
+      { ch: target, low: false, target: true },
+      { ch: tLow, low: true, target: true }
+    ];
+    dist.forEach(function (d, di) {
+      var low = (di % 2 === 1);
+      restCards.push({ ch: low ? d.toLowerCase() : d, low: low, target: false });
+    });
+    restCards = shuffle(restCards, rng);
+    var findCards = [exampleCard].concat(restCards);
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0], title: '대문자와 소문자를 선으로 이어 보세요',
+      body: matchGrid(
+        matchLetters.map(function (c) { return '<span class="m-upper">' + c + '</span>'; }),
+        lowers.map(function (c) { return '<span class="m-lower">' + c + '</span>'; })
+      )
+    });
+    sections.push({
+      on: state.modes[1], title: '그림의 낱말이 어떤 소리로 시작하는지 동그라미 해 봐요',
+      body: '<div class="fs-example"><span class="ex-badge">보기</span><span class="ex-emoji">' + exInfo.e + '</span><span class="ex-word">' + esc(exInfo.w) + '</span><span class="ex-arrow">→</span><span class="ex-choices">' +
+        exChoices.map(function (ch) { return '<span class="choice' + (ch === exLetter ? ' circled' : '') + '">' + ch + '</span>'; }).join('') + '</span></div>' +
+        '<div class="fs-grid">' + quizData.map(function (q) {
+          return '<div class="fs-card"><span class="fs-emoji">' + q.emoji + '</span><span class="fs-mid"><span class="fs-word"><span class="qblank mini"></span>' + esc(q.word.slice(1)) + '</span><span class="fs-choices">' +
+            q.choices.map(function (ch) { return '<span class="choice">' + ch + '</span>'; }).join('') + '</span></span></div>';
+        }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[2], title: '대문자와 소문자를 4선에 따라 써 봐요',
+      body: t4Grid(traceLetters.map(function (c) { return c + c.toLowerCase(); }))
+    });
+    sections.push({
+      on: state.modes[3],
+      title: '‘' + target + '’를 찾아 동그라미 해 봐요 (대문자 · 소문자 모두)',
+      body: '<div class="find-grid">' + findCards.map(function (c) {
+        return '<div class="find-card' + (c.example ? ' example' : '') + '">' +
+          (c.example ? '<span class="f-badge">보기</span>' : '') +
+          '<span class="f-letter' + (c.low ? ' low' : '') + (c.example ? ' marked' : '') + '">' + c.ch + '</span></div>';
+      }).join('') + '</div>'
+    });
+
+    var ans = [];
+    if (state.modes[0]) ans.push('짝: ' + matchLetters.map(function (c) { return c + '-' + c.toLowerCase(); }).join(', '));
+    if (state.modes[1]) ans.push('첫소리: ' + quizData.map(function (q) { return q.word + '-' + q.letter; }).join(', '));
+    if (state.modes[3]) ans.push('동그라미(보기 포함): ' + findCards.filter(function (c) { return c.target; }).map(function (c) { return c.ch; }).join(' '));
+    return {
+      kicker: '2단계 · 짝짓기 & 첫소리 (' + chip.label + ')',
+      title: '알파벳 짝을 짓고 첫소리를 찾아요',
+      preview: '2단계 · ' + chip.label + ' (첫소리 파닉스)',
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: {
+        type: 'stage2', matchLetters: matchLetters, lowers: lowers,
+        quiz: quizData.map(function (q) { return { letter: q.letter, word: q.word, choices: q.choices }; }),
+        example: { letter: exLetter, word: exInfo.w, choices: exChoices },
+        findTarget: target, findCards: findCards
+      }
+    };
+  }
+
+  function buildStage3(rng) {
+    var chip = VOWEL_INFO[state.chipIdx];
+    var read, quiz;
+    if (chip.v !== 'mix') {
+      var pool = CVC_WORDS[chip.v];
+      read = pickOrdered(pool, 4, rng);
+      var rest = pool.filter(function (x) { return read.indexOf(x) < 0; });
+      quiz = pickOrdered(rest, 4, rng);
+    } else {
+      var all = [];
+      ['a', 'e', 'i', 'o', 'u'].forEach(function (v) { all = all.concat(CVC_WORDS[v]); });
+      var sel = sample(all, 8, rng);
+      read = sel.slice(0, 4);
+      quiz = sel.slice(4, 8);
+    }
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0], title: '그림을 보고 3글자 낱말을 소리 내어 읽어 봐요',
+      body: '<div class="word-intro-row">' + read.map(function (p) {
+        return '<div class="word-intro"><div class="wi">' + p.e + '</div><div class="wt">' + wordHighlight(p.w, 1, 'hl') + '</div>' +
+          (state.hint ? '<div class="wko">' + p.k + '</div>' : '') + '</div>';
+      }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[1], title: '낱말을 4선에 따라 천천히 써 봐요',
+      body: t4Grid(read.map(function (p) { return p.w; }))
+    });
+    sections.push({
+      on: state.modes[2], title: '빈칸에 알맞은 모음 (a, e, i, o, u)을 써 봐요',
+      body: '<div class="quiz-grid">' + quiz.map(function (p) {
+        return '<div class="quiz-item wblank"><span class="wb-emoji">' + p.e + '</span><span class="wb-main"><span class="wb-word">' + wordBlank(p.w, 1) + '</span>' +
+          (state.hint ? '<span class="wb-ko">' + p.k + '</span>' : '') + '</span></div>';
+      }).join('') + '</div>'
+    });
+    var readEmojis = read.map(function (p) { return p.e; });
+    var mixedEmojis = derange(shuffle(readEmojis, rng), readEmojis, rng);
+    sections.push({
+      on: state.modes[3], title: '낱말과 그림을 선으로 이어 보세요',
+      body: matchGrid(
+        read.map(function (p) { return '<span class="m-word">' + esc(p.w) + '</span>'; }),
+        mixedEmojis.map(function (e) { return '<span class="m-emoji">' + e + '</span>'; })
+      )
+    });
+
+    var ans = [];
+    if (state.modes[2]) ans.push('빈칸: ' + quiz.map(function (p) { return p.w; }).join(' / '));
+    if (state.modes[3]) ans.push('짝: ' + read.map(function (p) { return p.w + '-' + p.e; }).join(', '));
+    return {
+      kicker: '3단계 · 단모음 CVC (' + (chip.v === 'mix' ? '섞기' : chip.label) + ')',
+      title: chip.v === 'mix' ? '단모음 a·e·i·o·u 3글자 낱말' : '‘' + chip.v + '’ 소리가 들어간 3글자 낱말',
+      preview: '3단계 · ' + chip.label,
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: { type: 'stage3', read: read.map(function (p) { return p.w; }), quiz: quiz.map(function (p) { return { word: p.w, answer: p.w.charAt(1) }; }) }
+    };
+  }
+
+  function buildStage4(rng) {
+    var th = THEMES[state.chipIdx];
+    var all = th.words.map(function (t) { return { w: t[0], k: t[1], e: t[2] }; });
+    var sel = shuffle(pickOrdered(all, 8, rng), rng);
+    var read = sel.slice(0, 4);
+    var quiz = sel.slice(4, 8);
+    var blankIdx = quiz.map(function (p) { return Math.floor(rng() * p.w.length); });
+
+    var sections = [];
+    sections.push({
+      on: state.modes[0], title: '그림을 보고 낱말을 소리 내어 읽어 봐요',
+      body: '<div class="word-intro-row">' + read.map(function (p) {
+        return '<div class="word-intro"><div class="wi">' + p.e + '</div><div class="wt">' + esc(p.w) + '</div>' +
+          (state.hint ? '<div class="wko">' + p.k + '</div>' : '') + '</div>';
+      }).join('') + '</div>'
+    });
+    sections.push({
+      on: state.modes[1], title: '낱말을 4선에 따라 천천히 써 봐요',
+      body: t4Grid(read.map(function (p) { return p.w; }))
+    });
+    sections.push({
+      on: state.modes[2], title: '빈칸에 들어갈 알파벳을 써 봐요',
+      body: '<div class="quiz-grid">' + quiz.map(function (p, k) {
+        return '<div class="quiz-item wblank"><span class="wb-emoji">' + p.e + '</span><span class="wb-main"><span class="wb-word">' + wordBlank(p.w, blankIdx[k]) + '</span>' +
+          (state.hint ? '<span class="wb-ko">' + p.k + '</span>' : '') + '</span></div>';
+      }).join('') + '</div>'
+    });
+    var readEmojis = read.map(function (p) { return p.e; });
+    var mixedEmojis = derange(shuffle(readEmojis, rng), readEmojis, rng);
+    sections.push({
+      on: state.modes[3], title: '낱말과 그림을 선으로 이어 보세요',
+      body: matchGrid(
+        read.map(function (p) { return '<span class="m-word">' + esc(p.w) + '</span>'; }),
+        mixedEmojis.map(function (e) { return '<span class="m-emoji">' + e + '</span>'; })
+      )
+    });
+
+    var ans = [];
+    if (state.modes[2]) ans.push('빈칸: ' + quiz.map(function (p) { return p.w; }).join(' / '));
+    if (state.modes[3]) ans.push('짝: ' + read.map(function (p) { return p.w + '-' + p.e; }).join(', '));
+    return {
+      kicker: '4단계 · 기초 영단어 (' + th.label + ')',
+      title: '‘' + th.label + '’ 낱말을 배워요',
+      preview: '4단계 · ' + th.label,
+      sections: sections,
+      answer: ans.join(' · '),
+      debug: {
+        type: 'stage4', theme: th.id, read: read.map(function (p) { return p.w; }),
+        quiz: quiz.map(function (p, k) { return { word: p.w, blankIndex: blankIdx[k], answer: p.w.charAt(blankIdx[k]) }; })
+      }
+    };
+  }
+
+  function buildStage5(rng) {
+    var th = THEMES[state.chipIdx];
+    var all = th.words.map(function (t) { return { w: t[0], k: t[1], e: t[2] }; });
+    var picked = shuffle(all, rng).slice(0, 8);
+    return {
+      cards: true,
+      preview: '5단계 · ' + th.label + ' 카드',
+      cardsData: picked.map(function (p) { return { big: p.w, emoji: p.e, ko: p.k }; }),
+      answer: '총 8장 · 가위로 잘라 쓰는 카드',
+      debug: { type: 'stage5', theme: th.id, words: picked.map(function (p) { return p.w; }) }
+    };
+  }
+
+  function buildSheet() {
+    var h = (Math.imul(state.seed, 2654435761) ^ Math.imul(state.stage, 40503) ^ Math.imul(state.chipIdx + 1, 7919)) >>> 0;
+    var rng = mulberry32(h);
+    if (state.stage === 1) return buildStage1(rng);
+    if (state.stage === 2) return buildStage2(rng);
+    if (state.stage === 3) return buildStage3(rng);
+    if (state.stage === 4) return buildStage4(rng);
+    return buildStage5(rng);
+  }
+
+  /* =========================================================
+     화면 그리기
+     ========================================================= */
+  var els = {
+    stageList: document.getElementById('stageList'),
+    chipLabel: document.getElementById('chipLabel'),
+    chipGrid: document.getElementById('chipGrid'),
+    modeSec: document.getElementById('modeSec'),
+    modeGrid: document.getElementById('modeGrid'),
+    cardNote: document.getElementById('cardNoteSec'),
+    metaRow: document.getElementById('metaRow'),
+    hintRow: document.getElementById('hintRow'),
+    fontSwitch: document.getElementById('fontSwitch'),
+    metaSwitch: document.getElementById('metaSwitch'),
+    hintSwitch: document.getElementById('hintSwitch'),
+    canvas: document.getElementById('canvas'),
+    previewBar: document.getElementById('previewBar'),
+    paperFrame: document.getElementById('paperFrame'),
+    paper: document.getElementById('paper'),
+    sheet: document.getElementById('sheet'),
+    pbRight: document.getElementById('pbRight'),
+    btnRegen: document.getElementById('btnRegen'),
+    btnPrint: document.getElementById('btnPrint'),
+    btnPrintTop: document.getElementById('btnPrintTop'),
+    toast: document.getElementById('toast')
+  };
+
+  function renderSidebar() {
+    els.stageList.innerHTML = STAGES.map(function (s) {
+      var on = state.stage === s.id;
+      return '<button type="button" class="stage-item' + (on ? ' active' : '') + '" data-stage="' + s.id + '" aria-pressed="' + on + '">' +
+        '<span class="stage-left"><span class="stage-num">' + s.id + '</span>' + s.name + '</span>' +
+        '<span class="stage-tag">' + s.tag + '</span></button>';
+    }).join('');
+
+    var chips = chipsForStage(state.stage);
+    els.chipLabel.textContent = STAGE_META[state.stage].chipLabel;
+    els.chipGrid.innerHTML = chips.map(function (c, i) {
+      var on = i === state.chipIdx;
+      return '<button type="button" class="chip' + (on ? ' active' : '') + '" data-chip="' + i + '" aria-pressed="' + on + '">' + c.label + '</button>';
+    }).join('');
+
+    var labels = modeLabels();
+    if (!labels) {
+      els.modeSec.hidden = true;
+      els.cardNote.hidden = false;
+      els.metaRow.hidden = true;
+    } else {
+      els.modeSec.hidden = false;
+      els.cardNote.hidden = true;
+      els.metaRow.hidden = false;
+      els.modeGrid.innerHTML = labels.map(function (lb, i) {
+        var on = state.modes[i];
+        return '<button type="button" class="mode-item' + (on ? ' checked' : '') + '" data-mode="' + i + '" role="checkbox" aria-checked="' + on + '">' +
+          '<span class="chk">✓</span><span>' + lb + '</span></button>';
+      }).join('');
+    }
+
+    els.hintRow.hidden = state.stage === 2;
+
+    Array.prototype.forEach.call(els.fontSwitch.querySelectorAll('button'), function (b) {
+      b.classList.toggle('on', b.dataset.font === state.font);
+      b.setAttribute('aria-pressed', String(b.dataset.font === state.font));
+    });
+    els.metaSwitch.classList.toggle('on', state.meta);
+    els.metaSwitch.setAttribute('aria-checked', String(state.meta));
+    els.hintSwitch.classList.toggle('on', state.hint);
+    els.hintSwitch.setAttribute('aria-checked', String(state.hint));
+  }
+
+  function headHtml(sheet) {
+    var meta = state.meta
+      ? '<div class="p-head-right"><div class="p-meta"><span>날짜<span class="p-line"></span></span><span>이름<span class="p-line"></span></span></div>' +
+        '<div class="p-stars">☆ ☆ ☆ ☆ ☆</div></div>'
+      : '';
+    return '<header class="p-head"><div><div class="p-kicker">' + sheet.kicker + '</div><div class="p-title">' + sheet.title + '</div></div>' + meta + '</header>';
+  }
+  function footHtml(sheet) {
+    return '<footer class="p-foot"><span>우리 아이 영어 프린트 · 자체 제작 학습지</span><span class="ans">' + (sheet.answer || '') + '</span></footer>';
+  }
+
+  function cardHtml(c) {
+    var n = c.big.length;
+    var fs = state.font === 'big' ? (n >= 8 ? 30 : n >= 6 ? 35 : 43) : (n >= 8 ? 27 : n >= 6 ? 31 : 38);
+    return '<div class="hcard"><span class="cut">✂</span><div class="h-emoji">' + c.emoji + '</div><div class="h-word" style="font-size:' + fs + 'px">' + esc(c.big) + '</div>' +
+      (state.hint ? '<div class="h-ko">' + c.ko + '</div>' : '') + '</div>';
+  }
+
+  function renderPaper() {
+    var sheet = buildSheet();
+    els.paper.dataset.size = state.font;
+    els.sheet.className = 'sheet' + (sheet.cards ? ' cards' : '');
+    els.sheet.style.transform = 'none';
+    els.sheet.style.width = '710px';
+    els.pbRight.textContent = sheet.preview;
+
+    if (sheet.cards) {
+      els.sheet.innerHTML = '<div class="card-sheet">' +
+        '<div class="card-strip"><span>우리 아이 영어 프린트 · ' + sheet.preview.replace('5단계 · ', '') + '</span><span>✂ 가위로 잘라서 사용해요</span></div>' +
+        '<div class="card-grid">' + sheet.cardsData.map(cardHtml).join('') + '</div></div>';
+    } else {
+      var secs = sheet.sections.filter(function (s) { return s.on; });
+      var body = '';
+      if (!secs.length) {
+        body = '<div class="empty-state">문제 구성을 하나 이상 골라 주세요.<br>왼쪽 ‘3. 문제 구성’에서 원하는 활동을 체크하면 여기에 바로 나타나요.</div>';
+      } else {
+        body = secs.map(function (s, i) {
+          return '<section class="p-sec"><div class="p-sec-title"><span class="p-sec-num">' + (i + 1) + '</span>' + s.title + '</div>' + s.body + '</section>';
+        }).join('');
+      }
+      els.sheet.innerHTML = headHtml(sheet) + body + footHtml(sheet);
+    }
+    autoFit();
+    fitPreview();
+    return sheet;
+  }
+
+  /* 내용이 A4 한 장(710×1036)을 넘으면 글씨가 잘리지 않게 통째로 살짝 줄여서 맞춘다 */
+  function autoFit() {
+    var sheet = els.sheet, H = 1036, W = 710;
+    if (sheet.classList.contains('cards')) { sheet.style.transform = 'none'; sheet.style.width = '710px'; return; }
+    var s = 1, i = 0;
+    for (i = 0; i < 7; i++) {
+      sheet.style.width = (W / s) + 'px';
+      sheet.style.transform = s === 1 ? 'none' : 'scale(' + s + ')';
+      var h = sheet.offsetHeight;
+      if (h * s <= H + 0.5) break;
+      s = Math.max(0.55, s * (H / (h * s)) * 0.995);
+    }
+  }
+
+  function fitPreview() {
+    var cs = getComputedStyle(els.canvas);
+    var availW = Math.min(560, els.canvas.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+    var stacked = window.matchMedia('(max-width: 980px)').matches;
+    var availH = stacked ? Infinity : (els.canvas.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - els.previewBar.offsetHeight - 24);
+    var scale = Math.max(0.3, Math.min(1, availW / 794, availH / 1123));
+    els.paperFrame.style.width = Math.round(794 * scale) + 'px';
+    els.paperFrame.style.height = Math.round(1123 * scale) + 'px';
+    els.paper.style.transform = 'scale(' + scale + ')';
+  }
+
+  function renderAll() { renderSidebar(); return renderPaper(); }
+
+  /* =========================================================
+     이벤트
+     ========================================================= */
+  var toastTimer = null;
+  function toast(msg) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 1700);
+  }
+
+  els.stageList.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-stage]');
+    if (!b) return;
+    var id = Number(b.dataset.stage);
+    if (id === state.stage) return;
+    state.stage = id;
+    state.chipIdx = 0;
+    save(); renderAll();
+  });
+  els.chipGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-chip]');
+    if (!b) return;
+    state.chipIdx = Number(b.dataset.chip);
+    save(); renderAll();
+  });
+  els.modeGrid.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mode]');
+    if (!b) return;
+    var i = Number(b.dataset.mode);
+    state.modes[i] = !state.modes[i];
+    save(); renderAll();
+  });
+  els.fontSwitch.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-font]');
+    if (!b) return;
+    state.font = b.dataset.font;
+    save(); renderAll();
+  });
+  els.metaSwitch.addEventListener('click', function () {
+    state.meta = !state.meta;
+    save(); renderAll();
+  });
+  els.hintSwitch.addEventListener('click', function () {
+    state.hint = !state.hint;
+    save(); renderAll();
+  });
+  els.btnRegen.addEventListener('click', function () {
+    state.seed = Math.floor(Math.random() * 1000000000) >>> 0;
+    save(); renderAll();
+    toast('새 문제를 뽑았어요!');
+  });
+  els.btnPrint.addEventListener('click', function () { window.print(); });
+  els.btnPrintTop.addEventListener('click', function () { window.print(); });
+
+  window.addEventListener('resize', fitPreview);
+  window.addEventListener('beforeprint', function () { fitPreview(); });
+  window.addEventListener('afterprint', function () { fitPreview(); });
+
+  /* ---------- 시작 ---------- */
+  var saved = load();
+  if (saved) state = saved;
+  renderAll();
+  fitPreview();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { renderAll(); fitPreview(); });
+  }
+  window.addEventListener('load', function () { renderAll(); fitPreview(); });
+
+  /* 검증·디버깅용 핸들 (화면에는 쓰이지 않음) */
+  window.__englishPrint = {
+    state: state,
+    setState: function (patch) {
+      Object.keys(patch).forEach(function (k) { state[k] = patch[k]; });
+      save();
+      return renderAll();
+    },
+    renderAll: renderAll,
+    buildSheet: buildSheet,
+    chipsForStage: chipsForStage,
+    STAGES: STAGES, ALPHABET: ALPHABET, CVC_WORDS: CVC_WORDS, THEMES: THEMES,
+    S1_CHIPS: S1_CHIPS, S2_CHIPS: S2_CHIPS, S3_CHIPS: S3_CHIPS, S4_CHIPS: S4_CHIPS, S5_CHIPS: S5_CHIPS,
+    T4_H: T4_H
+  };
+})();
+</script>
+</body>
+</html>
