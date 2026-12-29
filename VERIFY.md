@@ -37,7 +37,12 @@
 - 시리즈 링크 2개(새 창·noopener) + 하단 링크 2개. 외부 링크는 이 2곳뿐 — 후원·결제·계좌·광고 링크 없음. 외부 스크립트·iframe·이미지 0개.
 - 폭 1280·1024·900·820·768·600·430·390·360px 모두 가로 넘침 0, 콘솔 에러 0. 760px 이하에서 상단 시리즈 링크는 숨기고 아래 안내에 표시.
 
-## 7. 배포 확인
-- GitHub 저장소: https://github.com/cikhan/english-print (public, `main` 브랜치 루트, GitHub Pages legacy 빌드)
-- 라이브 URL: https://cikhan.github.io/english-print/ — **HTTP 200** 확인 (배포 후 기록)
-- 기존 시리즈 `cikhan/hangul-print`, `cikhan/korea-history`는 수정하지 않음.
+## 7. 배포 확인 (2026-12-29)
+- GitHub 저장소: https://github.com/cikhan/english-print — public, 기본 브랜치 `main`, 첫 커밋 `84032a4`("우리 아이 영어 프린트 학습지 웹앱 추가")
+- 업로드 파일: `index.html`(69,253B) · `README.md` · `VERIFY.md` · `previews/` 17개(최대 파일 293KB)
+- GitHub Pages: `main` / `/ (root)`, `build_type: legacy`, 상태 **`built`**, 빌드 커밋 `84032a4` (창일님이 설정 화면에서 켬 — API `POST /pages`는 403 `Resource not accessible by integration`으로 막혀 1회 시도 후 중단)
+- 라이브 URL **https://cikhan.github.io/english-print/** → **HTTP 200** (69,253B)
+- 서빙된 HTML SHA-256 `05adf5cacc8a32c0c2978ddc4b89dede3fa98127b50059ead77547288abb37be` = 로컬 `drafts/english-print/index.html`과 **동일**
+- 라이브 페이지를 실제 Chromium으로 열어 확인: 제목 `우리 아이 영어 프린트 · A4 영어 학습지 만들기`, 단계 5개, 기본 1단계 A~G · 섹션 4개, 시리즈 링크 2개, 콘솔 에러 0. 2단계 전환 시 보기 예시 동그라미 1개 / 문제 카드 동그라미 0개 / 빈칸 모두 빈 상태.
+- `README.md`·`VERIFY.md`·`previews/` 이미지·PDF 모두 HTTP 200.
+- 기존 시리즈 `cikhan/hangul-print`(최신 `4a95cd1`), `cikhan/korea-history`는 수정하지 않음.
